@@ -53,6 +53,7 @@ pub(crate) fn plaintext_agent_messages<'a>(
                 internal_chat_message_metadata_passthrough:
                     internal_chat_message_metadata_passthrough.clone(),
                 trigger_turn: false,
+                portable_plaintext: false,
             })
         })
         .collect()

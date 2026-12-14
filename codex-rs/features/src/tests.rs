@@ -921,6 +921,7 @@ disable_native_tools = true
 disable_direct_message = true
 message_board_in_memory = true
 non_code_mode_only = true
+message_delivery = "plaintext"
 "#,
     )
     .expect("features table should deserialize");
@@ -956,6 +957,7 @@ non_code_mode_only = true
             message_board_in_memory: Some(true),
             message_board_remote: None,
             non_code_mode_only: Some(true),
+            message_delivery: Some(crate::MultiAgentMessageDelivery::Plaintext),
         }))
     );
 }

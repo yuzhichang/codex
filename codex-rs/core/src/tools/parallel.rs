@@ -141,7 +141,13 @@ impl ToolCallRuntime {
         cancellation_token: CancellationToken,
     ) -> impl std::future::Future<Output = Result<ResponseItemEnvelope, CodexErr>> {
         let error_call = call.clone();
-        let source = call.direct_source();
+        let source = call.direct_source(
+            self.step_context
+                .turn
+                .config
+                .multi_agent_v2
+                .message_delivery,
+        );
         let file_backed_tool_audio = self
             .step_context
             .turn

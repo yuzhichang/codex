@@ -44,6 +44,7 @@ pub(super) async fn submit(
                 communication.author.clone(),
                 communication.recipient.clone(),
                 MessageDeliveryMode::TriggerTurn,
+                Default::default(),
             )
             .content;
     }
